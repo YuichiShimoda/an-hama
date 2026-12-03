@@ -1,6 +1,6 @@
 @extends('adminlte::page')
 
-@section('title', '季節のつけかけパスタ管理｜編集')
+@section('title', '季節のつけかけ管理｜編集')
 
 @section('css')
     <link rel="stylesheet" href="{{ asset('css/adminlte/season-pasta.css') }}">
@@ -9,7 +9,7 @@
 
 @section('content_header')
     <div class="tit-box edit-page" style="position: relative;">
-        <h1>季節のつけかけパスタ管理<span>｜</span>編集</h1>
+        <h1>季節のつけかけ管理<span>｜</span>編集</h1>
         <div class="date-box">
             <p class="created-at">新規作成日時：{{ $season_pasta->created_at->format('Y-m-d H:i') }}</p>
             <p class="updated-at">更新日時：{{ $season_pasta->updated_at->format('Y-m-d H:i') }}</p>

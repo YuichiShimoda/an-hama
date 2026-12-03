@@ -1,6 +1,6 @@
 @extends('adminlte::page')
 
-@section('title', '季節のつけかけパスタ管理｜新規作成')
+@section('title', '季節のつけかけ管理｜新規作成')
 
 @section('css')
     <link rel="stylesheet" href="{{ asset('css/adminlte/season-pasta.css') }}">
@@ -40,7 +40,7 @@
 
 @section('content_header')
     <div class="tit-box">
-        <h1>季節のつけかけパスタ管理<span>｜</span>新規作成</h1>
+        <h1>季節のつけかけ管理<span>｜</span>新規作成</h1>
         <a href="{{ route('admin.season-pasta.index') }}" class="back-btn">
             <p>一覧に戻る</p>
         </a>

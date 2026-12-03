@@ -1,6 +1,6 @@
 @extends('adminlte::page')
 
-@section('title', '季節のつけかけパスタ管理')
+@section('title', '季節のつけかけ管理')
 
 @section('css')
     <link rel="stylesheet" href="{{ asset('css/adminlte/season-pasta.css') }}">
@@ -16,14 +16,14 @@
         <x-adminlte-alert theme="danger" title="{{ $overlap_error }}"></x-adminlte-alert>
     @endif
     <div class="tit-box">
-        <h1>季節のつけかけパスタ管理</h1>
+        <h1>季節のつけかけ管理</h1>
         <a href="{{ route('admin.season-pasta.create') }}" class="create-btn">
             <p>新規作成</p>
         </a>
     </div>
-    <div class="desc-box">
+<!--     <div class="desc-box">
         <p>公開期間が重複しているデータは、管理No,が赤色で表示されます。</p>
-    </div>
+    </div> -->
 @endsection
 
 @section('content')
@@ -31,7 +31,7 @@
     @if ($season_pasta->isEmpty())
         <p class="table-empty-msg">表示するデータがありません。</p>
     @else
-        <p class="visible-tit">▼ 公開中 ▼</p>
+        <p class="visible-tit">▼ 表示セクション ▼</p>
         @if ($published_season_pasta)
             <x-adminlte-datatable id="visibleTable" :heads="['対象月', '画像', '新規作成日時', '更新日時', '管理No,', '旬の食材', '公開期間', '操作']" striped hoverable bordered compressed>
                 <tr>
@@ -79,13 +79,14 @@
                 </tr>
             </x-adminlte-datatable>
             <div class="index-note-box">
-                <p>※ 重複があった場合、HP側に表示されません。</p>
+                <p>※ 公開期間が重複した場合、管理No,が“赤文字”で表示され、HP側の“季節のつけかけ セクション”は表示されません。</p>
+                <p>※ 設定した季節のつけかけデータの「 公開終了日時 」が公開終了（ 期間満了 ）となった場合、HP側の“季節のつけかけ セクション”は表示されません。</p>
             </div>
         @else
             <p class="published-empty-msg">公開中のデータはありません。</p>
         @endif
         <div class="border-line"></div>
-        <p class="visible-second-tit">▼ 一覧（ 全てのデータ ） ▼</p>
+        <p class="visible-second-tit">▼ 季節のつけかけデータ一覧（ 全て ） ▼</p>
         <x-adminlte-datatable id="seasonPastaTable" :heads="['対象月', '画像', '新規作成日時', '更新日時', '管理No,', '旬の食材', '公開期間', '操作']" striped hoverable bordered compressed>
             @foreach($season_pasta as $season_pasta_ele)
                 <tr class="{{ $published_season_pasta && $season_pasta_ele->id === $published_season_pasta->id ? 'is-published' : '' }}">
@@ -133,6 +134,10 @@
                 </tr>
             @endforeach
         </x-adminlte-datatable>
+        <div class="index-note-box">
+            <p>※ 設定した季節のつけかけデータの「 公開終了日時 」が既に公開終了（ 期間満了 ）となった場合、公開期間が“赤文字”で表示されます。</p>
+            <p>※ 設定した季節のつけかけデータの「 公開終了日時 」が既に公開終了（ 期間満了 ）となった場合、上部の“▼ 表示セクション ▼”には表示されません。</p>
+        </div>
         <div id="individual-modal" class="modal">
             <div class="md-overlay basic-hover"></div>
             <div class="md-contents">
