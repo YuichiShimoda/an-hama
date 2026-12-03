@@ -115,7 +115,11 @@
                     <td>{{ $season_pasta_ele->updated_at->format('Y年 n月 j日 H:i') }}</td>
                     <td class="{{ in_array($season_pasta_ele->id, $overlap_ids) ? 'is-overlap' : '' }}">{{ sprintf('%04d', $season_pasta_ele->id) }}</td>
                     <td>{{ $season_pasta_ele->ingredient1 }} ／ {{ $season_pasta_ele->ingredient2 }}</td>
-                    <td>{{ $season_pasta_ele->reservation_at->format('Y年 n月 j日 H:i') }} ~ {{ $season_pasta_ele->expired_at->format('Y年 n月 j日 H:i') }}</td>
+                    @php
+                        $expiredAt = \Carbon\Carbon::parse($season_pasta_ele->expired_at);
+                        $isExpired = $expiredAt->isPast();
+                    @endphp
+                    <td class="{{ $isExpired ? 'is-error' : '' }}">{{ $season_pasta_ele->reservation_at->format('Y年 n月 j日 H:i') }} ~ {{ $season_pasta_ele->expired_at->format('Y年 n月 j日 H:i') }}</td>
                     <td>
                         <a href="{{ route('admin.season-pasta.show', $season_pasta_ele->id) }}" class="btn btn-sm btn-primary">
                             <i class="fas fa-eye"></i>

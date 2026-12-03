@@ -110,7 +110,7 @@
 
             {{-- 公開する画像 --}}
             @php
-                $initialThumbUrl = asset('image/season-pasta/' . $season_pasta->dish);
+                $initialThumbUrl = asset('image/season-pasta/' . $season_pasta->dish) . '?v=' . time();
             @endphp
             <input type="hidden" name="dish_existing" value="{{ $season_pasta->dish }}">
             <input type="hidden" name="delete_dish" value="0">

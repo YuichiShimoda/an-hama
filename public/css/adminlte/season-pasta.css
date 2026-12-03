@@ -531,6 +531,9 @@
 .content #seasonPastaTable td:first-of-type {
   font-size: 15px;
 }
+.content #seasonPastaTable td.is-error {
+  color: #f00;
+}
 .content #seasonPastaTable td .toggle-box {
   display: flex;
   justify-content: center;
