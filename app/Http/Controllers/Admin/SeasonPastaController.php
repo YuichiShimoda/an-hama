@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\SeasonPasta;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -61,7 +62,7 @@ class SeasonPastaController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(SeasonPastaStoreRequest $request): RedirectResponse
+    public function store(SeasonPastaStoreRequest $request): JsonResponse
     {
         $season_pasta = $request->validated();
 
@@ -81,7 +82,11 @@ class SeasonPastaController extends Controller
         $season_pasta["filename"] = $request->filename;
 
         SeasonPasta::create($season_pasta);
-        return redirect()->route('admin.season-pasta.index')->with('success', '登録完了');
+        $request->session()->flash('success', '登録完了');
+        return response()->json([
+            'success' => true,
+            'redirect' => route('admin.season-pasta.index'),
+        ]);
     }
 
     /**
@@ -103,7 +108,7 @@ class SeasonPastaController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(SeasonPastaUpdateRequest $request, SeasonPasta $season_pasta): RedirectResponse
+    public function update(SeasonPastaUpdateRequest $request, SeasonPasta $season_pasta): JsonResponse
     {
         // $season_pasta->update($request->validated());
         $data = $request->validated();
@@ -126,8 +131,11 @@ class SeasonPastaController extends Controller
 
         $season_pasta->fill($data);
         $season_pasta->save();
-
-        return redirect()->route('admin.season-pasta.index')->with('success','更新完了');
+        $request->session()->flash('success', '更新完了');
+        return response()->json([
+            'success' => true,
+            'redirect' => route('admin.season-pasta.index'),
+        ]);
     }
 
     /**

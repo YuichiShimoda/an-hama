@@ -125,10 +125,9 @@
                     </div>
                 </div>
                 <div class="form-note-box">
-                    <p>※ ファイルサイズは3MB以下としてください。</p>
-                    <p>※ 使用可能な拡張子は「 png / webp 」です。</p>
-                    <p>※ 以下、推奨値となります。<br>　・横幅：800px<br>　・縦幅：637px</p>
-                    <p>※ 画像を設定することで、プレビュー画面に反映されます。</p>
+                    <p>※ 画像のファイル形式は「 PNG（ .png ）」推奨。</p>
+                    <p>※ 画像のファイルサイズは「 3MB以下 」推奨。</p>
+                    <p>※ 以下、画像の制作推奨値。<br>　・アスペクト比　5：4<br>　・フレーム幅　　800px<br>　・フレーム高　　640px<br>　・解像度　　　　72dpi</p>
                 </div>
                 <p v-if="getErrorMessage('dish')" class="invalid-feedback d-block">
                     @{{ getErrorMessage('dish') }}
@@ -222,8 +221,7 @@
                             </div>
                             <div class="right-box">
                                 <div class="img-box">
-                                    <img v-if="!dishPreview" class="dish" src="{{ asset('image/adminlte/season-pasta/plate.webp') }}" alt="">
-                                    <img v-else class="dish" :src="dishPreview" alt="">
+                                    <img v-if="dishPreview" class="dish" :src="dishPreview" alt="">
                                 </div>
                             </div>
                             <img class="jp-msg" src="{{ asset('image/season/jp-msg.svg') }}" alt="">
@@ -356,7 +354,9 @@
                             axios.post("{{ route('admin.season-pasta.update', $season_pasta) }}", formData, {headers: {Accept: 'application/json'}})
                                 .then(response => {
                                     // 成功時
-                                    window.location.href = "{{ route('admin.season-pasta.index') }}";
+                                    if (response.data.success) {
+                                        window.location.assign(response.data.redirect)
+                                    }
                                 })
                                 .catch(error => {
                                     // 失敗時

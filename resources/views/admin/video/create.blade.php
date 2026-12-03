@@ -81,8 +81,8 @@
 			</div>
 			<div class="form-note-box">
 				<p>※ 動画のファイル形式は「 MP4（ .mp4 ）」推奨。</p>
-				<p>※ 動画のファイルサイズは「 10MB以下 」推奨。</p>
-				<p>※ 以下、動画の推奨値。<br>　・アスペクト比　：9／16<br>　・フレーム幅　　：1440px<br>　・フレーム高　　：2560px<br>　・フレームレート：60fps</p>
+				<p>※ 動動画のファイルサイズは「 10MB以下 」推奨。</p>
+				<p>※ 以下、動画の制作推奨値。<br>　・アスペクト比　　9：16<br>　・フレーム幅　　　540px<br>　・フレーム高　　　960px<br>　・フレームレート　30fps</p>
 			</div>
 			<span v-if="errorMessage" class="invalid-feedback d-block">
 				<strong v-text="errorMessage"></strong>

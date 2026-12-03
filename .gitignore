@@ -3,6 +3,7 @@
 /public/build
 /public/hot
 /public/storage
+/public/image/season-pasta
 /public/video/uploader
 /public/robots.txt
 /storage/*.key
