@@ -783,6 +783,9 @@
   width: 180px;
   flex: initial;
 }
+.content form .d-block .form-group .input-group textarea {
+  max-width: 750px;
+}
 .content form .d-block .form-group .radio-box {
   display: flex;
   justify-content: flex-start;

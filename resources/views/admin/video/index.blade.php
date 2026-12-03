@@ -90,7 +90,7 @@
             <p>※ 「 最初に再生 」設定した動画の「 公開終了日時 」が既に公開終了（ 期間満了 ）となった場合、HP側の“動画機能”は表示されません。</p>
         </div>
         <div class="border-line"></div>
-        <p class="visible-second-tit">▼ 動画一覧（ 全ての動画 ） ▼</p>
+        <p class="visible-second-tit">▼ 動画一覧（ 全て ） ▼</p>
         <x-adminlte-datatable id="videoTable" :heads="['タイトル', '動画', '新規作成日時', '更新日時', '管理No,', 'ボタンラベル', '公開終了日時', '編集']" striped hoverable bordered compressed>
             @foreach($video as $video_ele)
                 <tr>

@@ -62,6 +62,7 @@
                     </div>
                 </div>
                 <div class="form-note-box">
+                    <p>※ ONの場合、HP側に表示されます。</p>
                     <p>※ OFFの場合、HP側に表示されません。</p>
                 </div>
                 @error('is_visible')
@@ -81,10 +82,10 @@
                     '11-12' => '11月,12月',
                 ];
             @endphp
-            {{-- 期間 --}}
+            {{-- 対象月 --}}
             <div class="d-block">
                 <div class="form-group">
-                    <label class="required">期間</label>
+                    <label class="required">対象月</label>
                     <div class="radio-box">
                         @foreach($periods as $value => $label)
                             <div class="radio-ele">
@@ -97,33 +98,34 @@
                     </div>
                 </div>
                 <div class="form-note-box">
-                    <p>※ 選択肢を切り替えることによって、以下の要素が変更されます。詳細はプレビュー画面でご確認ください。<br>　・背景画像<br>　・左上の「 月 」<br>　・左下の「 月 」</p>
+                    <p>※ 対象月を選択すると背景画像などのプリセットが設定されます。必ず詳細はプレビュー画面でご確認ください。</p>
+                    <p>※ 対象月と下部「 公開期間 」は、必ず一致させる必要があります。</p>
                 </div>
                 <p v-if="getErrorMessage('period')" class="invalid-feedback d-block">
                     @{{ getErrorMessage('period') }}
                 </p>
             </div>
 
-            {{-- 公開日時 --}}
+            {{-- 公開期間 --}}
             <div class="d-block period-box">
                 <div class="form-group">
-                    <label for="reservation_at" class="required">公開日時</label>
+                    <label for="reservation_at" class="required">公開期間</label>
                     <div class="input-group d-block" :class="{'is-invalid': getErrorMessage('reservation_at')}">
-                        <vue-date-picker v-model="reservationAt" model-type="yyyy-MM-dd HH:mm" format="yyyy-MM-dd HH:mm" placeholder="開始日時" :enable-time-picker="true" :is-24="true" :enable-seconds="false" :min-date="minDate" :start-time="reservationStartTime" locale="ja" auto-apply/>
+                        <vue-date-picker v-model="reservationAt" model-type="yyyy-MM-dd HH:mm" format="yyyy-MM-dd HH:mm" placeholder="公開日時" :enable-time-picker="true" :is-24="true" :enable-seconds="false" :min-date="minDate" :start-time="reservationStartTime" locale="ja" auto-apply/>
                     </div>
                 </div>
                 <div class="wavy-line">～</div>
                 <div class="form-group">
-                    <label for="expired_at">公開日時</label>
+                    <label for="expired_at">公開期間</label>
                     <div class="input-group d-block" :class="{'is-invalid': getErrorMessage('expired_at')}">
-                        <vue-date-picker v-model="expiredAt" model-type="yyyy-MM-dd HH:mm" format="yyyy-MM-dd HH:mm" placeholder="終了日時" :enable-time-picker="true" :is-24="true" :enable-seconds="false" :min-date="minDate" :start-time="expiredStartTime" locale="ja" auto-apply/>
+                        <vue-date-picker v-model="expiredAt" model-type="yyyy-MM-dd HH:mm" format="yyyy-MM-dd HH:mm" placeholder="公開終了日時" :enable-time-picker="true" :is-24="true" :enable-seconds="false" :min-date="minDate" :start-time="expiredStartTime" locale="ja" auto-apply/>
                     </div>
                 </div>
                 <div class="form-note-box">
-                    <p>※ 開始日時の初期値は「 00:00 」です。変更する場合は手動で任意の日時に設定してください。</p>
-                    <p>※ 終了日時の初期値は「 23:59 」です。変更する場合は手動で任意の日時に設定してください。</p>
-                    <p>※ 時間の秒数設定はありませんが、設定した時間（ 分 ）の「 00秒 」時点で開始、終了となります。</p>
-                    <p>※ 「 公開日時 」になるとHP側で表示されます。</p>
+                    <p>※ 公開日時の初期値は「 00:00 」です。変更する場合は手動で任意の日時に設定してください。</p>
+                    <p>※ 公開終了日時の初期値は「 23:59 」です。変更する場合は手動で任意の日時に設定してください。</p>
+                    <p>※ 時間の秒数設定はありませんが、設定した時間（ 分 ）の「 00秒 」時点で公開または終了となります。</p>
+                    <p>※ 「 公開日時 」になるとHP側で表示され、「 公開終了日時 」になるとHP側で表示されません。</p>
                 </div>
                 <p v-if="getErrorMessage('reservation_at')" class="invalid-feedback d-block">
                     @{{ getErrorMessage('reservation_at') }}
@@ -133,10 +135,10 @@
                 </p>
             </div>
 
-            {{-- 料理画像 --}}
+            {{-- 公開する画像 --}}
             <div id="dish" class="d-block">
                 <div class="form-group">
-                    <label class="required">料理画像</label>
+                    <label class="required">公開する画像</label>
                     <div class="file-upload-box">
                         <label class="file-upload-label">
                             <img v-if="!dishPreview" class="add-icon" src="{{ asset('image/adminlte/season-pasta/plus-icon.svg') }}" alt="">
@@ -178,17 +180,17 @@
                 <div class="form-group">
                     <label class="required">旬の食材</label>
                     <div class="input-group">
-                        <input type="text" class="form-control" name="ingredient1" v-model="ingredient1" :class="{'is-invalid': getErrorMessage('ingredient1')}" placeholder="1つ目の食材">
+                        <input type="text" class="form-control" name="ingredient1" v-model="ingredient1" :class="{'is-invalid': getErrorMessage('ingredient1')}" placeholder="食材A">
                     </div>
                 </div>
                 <div class="form-group">
                     <label class="required">旬の食材</label>
                     <div class="input-group">
-                        <input type="text" class="form-control" name="ingredient2" v-model="ingredient2" :class="{'is-invalid': getErrorMessage('ingredient2')}" placeholder="2つ目の食材">
+                        <input type="text" class="form-control" name="ingredient2" v-model="ingredient2" :class="{'is-invalid': getErrorMessage('ingredient2')}" placeholder="食材B">
                     </div>
                 </div>
                 <div class="form-note-box">
-                    <p>※ 入力をおこなうことで、プレビュー画面に反映されます。</p>
+                    <p>※ 食材Aと食材Bの並び順は、メニュー表と紹介動画と同じ設定にしてください。</p>
                 </div>
                 <p v-if="getErrorMessage('ingredient1')" class="invalid-feedback d-block">
                     @{{ getErrorMessage('ingredient1') }}
@@ -198,17 +200,18 @@
                 </p>
             </div>
 
-            {{-- コメント --}}
+            {{-- PRコメント --}}
             <div class="d-block">
                 <div class="form-group">
-                    <label>コメント</label>
+                    <label>PRコメント</label>
                     <div class="input-group">
                         <textarea class="form-control" name="comment" v-model="comment" :class="{'is-invalid': getErrorMessage('comment')}" placeholder="“季節のつけかけパスタ”の味や体感に関するコメントを入力してください。" rows="4"></textarea>
                     </div>
                 </div>
                 <div class="form-note-box">
-                    <p>※ 1行あたり25文字以内とし、超える場合は改行してください。</p>
-                    <p>※ 入力をおこなうことで、プレビュー画面に反映されます。</p>
+                    <p>※ 味を含めた「 体験 」がイメージできるコメントを入力してください。</p>
+                    <p>※ 1行25文字以内で改行してください。</p>
+                    <p>※ 3行推奨。</p>
                 </div>
                 <p v-if="getErrorMessage('comment')" class="invalid-feedback d-block">
                     @{{ getErrorMessage('comment') }}
@@ -305,12 +308,12 @@
                         const ingredient2 = ref(@json(old('ingredient2', '')));
                         const comment = ref(@json(old('comment', '')));
 
-                        const scale = ref(0.6);
+                        const scale = ref(0.45);
                         const isClose = ref(false);
                         const loading = ref(false);
                         const errors = ref({});
 
-                        // ===== 料理画像 =====
+                        // ===== 公開する画像 =====
                         const handleDish = (e) => {
                             const file = e.target.files[0];
                             dish.value = file;
