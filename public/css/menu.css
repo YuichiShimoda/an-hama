@@ -301,7 +301,7 @@ body::-webkit-scrollbar {
 }
 #first-view .creation-box .category-box .tit-box h2 span .r-symbol {
   position: absolute;
-  top: 0.3em;
+  top: 0.2em;
   left: -1.2em;
   display: block;
   font-weight: 400;
@@ -657,7 +657,7 @@ body::-webkit-scrollbar {
 }
 .category-sec-box.creation .tit-box h2 span .r-symbol {
   position: absolute;
-  top: 0.3em;
+  top: 0;
   left: -1.2em;
   display: block;
   font-weight: 400;
