@@ -268,9 +268,9 @@
 						<p class="tit">商標登録 ：</p>
 						<div class="num-box">
 							<p class="txt">第</p>
-							<p class="num">6971220</p>
+							<p class="num">7079452</p>
 							<p class="txt">号、第</p>
-							<p class="num">6971221</p>
+							<p class="num">7074031</p>
 							<p class="txt">号</p>
 						</div>
 					</div>
