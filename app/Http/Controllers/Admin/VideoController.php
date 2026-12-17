@@ -106,13 +106,13 @@ class VideoController extends Controller
 
 		if ($request['delete_video']) {
 			$validated = $request->validate([
-				'video' => 'required|file|mimetypes:video/mp4,video/webm|max:10240',
+				'video' => 'required|file|mimetypes:video/mp4,video/webm|max:20480',
 			],
 			[
 				'video.required' => '必ず選択してください。',
 				'video.file' => 'ファイルを選択してください。',
 				'video.mimetypes' => '対応している動画形式は「 mp4 / webm 」のいずれかです。',
-				'video.max' => '10MBを超える動画はアップロードできません。',
+				'video.max' => '20MBを超える動画はアップロードできません。',
 			]);
 			$data["video"] = $request->file('video')->getClientOriginalName();
 			$uploadedFile = $request->file('video');

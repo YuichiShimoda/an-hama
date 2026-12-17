@@ -90,7 +90,7 @@
 			</div>
 			<div class="form-note-box">
 				<p>※ 動画のファイル形式は「 MP4（ .mp4 ）」推奨。</p>
-				<p>※ 動動画のファイルサイズは「 10MB以下 」推奨。</p>
+				<p>※ 動動画のファイルサイズは「 20MB以下 」推奨。</p>
 				<p>※ 以下、動画の制作推奨値。<br>　・アスペクト比　　9：16<br>　・フレーム幅　　　540px<br>　・フレーム高　　　960px<br>　・フレームレート　30fps</p>
 			</div>
 			<span v-if="errorMessage" class="invalid-feedback d-block">
@@ -162,8 +162,8 @@
 							resetFileInput();
 							return;
 						}
-						if (file.size > 10 * 1024 * 1024) {
-							errorMessage.value = 'ファイルサイズが10MBを超えています。';
+						if (file.size > 20 * 1024 * 1024) {
+							errorMessage.value = 'ファイルサイズが20MBを超えています。';
 							resetFileInput();
 							return;
 						}

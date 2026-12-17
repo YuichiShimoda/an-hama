@@ -103,6 +103,7 @@
 			<header class="header-box">
 				<a class="logo-box" href="{{ route('home') }}">
 					<img class="logo" src="{{ asset('image/top/logo.svg') }}" alt="ロゴ">
+					<p class="r-symbol">®</p>
 				</a>
 				<nav>
 					<ul>
@@ -202,6 +203,7 @@
 					<div class="left-box click-canvas">
 						<a class="logo not-click-canvas" href="{{ route('home') }}">
 							<img src="{{ asset('image/top/logo.svg') }}" alt="ロゴ">
+							<p class="r-symbol">®</p>
 						</a>
 						<p class="zipcode"><span>〒</span>462 - 0853</p>
 						<p class="address">愛知県 名古屋市 北区 志賀本通 二丁目 48番地　1F北</p>
@@ -260,6 +262,16 @@
 						<div class="invoice-box">
 							<p class="tit">登録番号：</p>
 							<p class="num">T2180001104004</p>
+						</div>
+					</div>
+					<div class="brand-num-box">
+						<p class="tit">商標登録 ：</p>
+						<div class="num-box">
+							<p class="txt">第</p>
+							<p class="num">6971220</p>
+							<p class="txt">号、第</p>
+							<p class="num">6971221</p>
+							<p class="txt">号</p>
 						</div>
 					</div>
 					<p class="copyright">

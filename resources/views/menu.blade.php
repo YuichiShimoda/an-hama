@@ -184,7 +184,7 @@
         <div class="creation-box">
             <div class="category-box">
                 <div class="tit-box">
-                    <h2>つけかけパスタ<span>- <ruby>Dip<rt>ディップ</rt></ruby><ruby>&amp;<rt>アンド</rt></ruby><ruby>Pour<rt>ポー</rt></ruby> -</span></h2>
+                    <h2>つけかけパスタ<span>- <ruby>Dip<rt>ディップ</rt></ruby><ruby>&amp;<rt>アンド</rt></ruby><ruby>Pour<rt>ポー</rt></ruby> -<p class="r-symbol">®</p></span></h2>
                 </div>
             </div>
             <div class="nav-box">
@@ -632,7 +632,7 @@
         <div class="tit-box">
             <img class="top" src="{{ asset('image/menu/tit-top-border.svg') }}" alt="装飾線">
             <p class="type">創作メニュー</p>
-            <h2>つけかけパスタ<span>- <ruby>Dip<rt>ディップ</rt></ruby><ruby>&amp;<rt>アンド</rt></ruby><ruby>Pour<rt>ポー</rt></ruby> -</span></h2>
+            <h2>つけかけパスタ<span>- <ruby>Dip<rt>ディップ</rt></ruby><ruby>&amp;<rt>アンド</rt></ruby><ruby>Pour<rt>ポー</rt></ruby> -<p class="r-symbol">®</p></span></h2>
             <div class="center-circle"></div>
             <img class="bottom" src="{{ asset('image/menu/tit-bottom-border.svg') }}" alt="装飾線">
         </div>

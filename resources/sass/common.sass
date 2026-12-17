@@ -117,16 +117,25 @@ body::-webkit-scrollbar
 	transition: all 0.5s ease-in-out
 	&.is-scrolled
 		.logo-box
-			.logo
-				width: 160px
+			width: 160px
+			+bp1400
+				width: 150px
+			+bp850
+				width: 130px
+			+bp600
+				width: 110px
+			+bp450
+				width: 100px
+			.r-symbol
+				font-size: 18px
 				+bp1400
-					width: 150px
+					font-size: 16px
 				+bp850
-					width: 130px
+					font-size: 14px
 				+bp600
-					width: 110px
+					font-size: 13px
 				+bp450
-					width: 100px
+					font-size: 11px
 	+bp1400
 		padding: 25px 60px
 	+bp1100
@@ -139,6 +148,7 @@ body::-webkit-scrollbar
 		display: block
 		width: 240px
 		transition: all 0.5s ease-in-out
+		position: relative
 		&:hover
 			opacity: 0.5
 		+bp1400
@@ -155,6 +165,28 @@ body::-webkit-scrollbar
 			display: block
 			width: 100%
 			transition: all 1.0s ease-in-out
+		.r-symbol
+			position: absolute
+			top: 0
+			right: -0.6em
+			display: block
+			font-weight: 400
+			font-size: 22px
+			line-height: 1.0
+			font-family: "sans-serif"
+			letter-spacing: 0.05em
+			color: #777
+			pointer-events: none
+			+bp1400
+				font-size: 20px
+			+bp850
+				font-size: 18px
+			+bp600
+				font-size: 16px
+			+bp500
+				font-size: 14px
+			+bp450
+				font-size: 13px
 	nav
 		display: block
 		ul
@@ -396,6 +428,22 @@ body::-webkit-scrollbar
 				img
 					display: block
 					width: 100%
+				.r-symbol
+					position: absolute
+					top: 0
+					right: -0.6em
+					display: block
+					font-weight: 400
+					font-size: 20px
+					line-height: 1.0
+					font-family: "sans-serif"
+					letter-spacing: 0.05em
+					color: #777
+					pointer-events: none
+					+bp800
+						font-size: 16px
+					+bp500
+						font-size: 14px
 			.zipcode
 				display: block
 				margin-top: 20px
@@ -694,12 +742,13 @@ body::-webkit-scrollbar
 		align-items: center
 		flex-direction: column
 		width: 100%
-		padding: 15px 0 11px
+		padding: 23px 0 15px
 		margin-top: 60px
 		background-color: #333
 		+bp1000
 			margin-top: 40px
 		+bp500
+			padding: 17px 0 13px
 			margin-top: 20px
 		+bp400
 			margin-top: 15px
@@ -758,6 +807,53 @@ body::-webkit-scrollbar
 					line-height: 1.0
 					font-family: $iroha-25icho-stdn
 					letter-spacing: 0.05em
+					color: #ccc
+					&::selection
+						background: #721C1B
+		.brand-num-box
+			display: block
+			display: flex
+			justify-content: center
+			align-items: center
+			width: 100%
+			margin: 10px auto 5px
+			+bp500
+				margin: 8px auto 4px
+			.tit
+				display: block
+				font-weight: 400
+				font-size: 11px
+				line-height: 1.0
+				font-family: $iroha-25icho-stdn
+				letter-spacing: 0.05em
+				color: #ccc
+				&::selection
+					background: #721C1B
+			.num-box
+				display: flex
+				justify-content: center
+				align-items: center
+				width: fit-content
+				margin-left: 3px
+				.txt
+					display: block
+					font-weight: 400
+					font-size: 11px
+					line-height: 1.0
+					font-family: $iroha-25icho-stdn
+					letter-spacing: 0.05em
+					color: #ccc
+					&::selection
+						background: #721C1B
+				.num
+					display: block
+					margin-left: 0.2em
+					margin-right: 0.2em
+					font-weight: 400
+					font-size: 11px
+					line-height: 1.0
+					font-family: $iroha-25icho-stdn
+					letter-spacing: 0.00em
 					color: #ccc
 					&::selection
 						background: #721C1B

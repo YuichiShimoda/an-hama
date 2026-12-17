@@ -263,6 +263,7 @@ body::-webkit-scrollbar {
   letter-spacing: 0em;
   text-align: center;
   color: #555;
+  position: relative;
 }
 #first-view .creation-box .category-box .tit-box h2 span ruby {
   display: ruby;
@@ -297,6 +298,19 @@ body::-webkit-scrollbar {
   font-size: 0.4em;
   line-height: 1.5;
   font-family: "iroha-25icho-stdn", sans-serif;
+}
+#first-view .creation-box .category-box .tit-box h2 span .r-symbol {
+  position: absolute;
+  top: 0.3em;
+  left: -1.2em;
+  display: block;
+  font-weight: 400;
+  font-size: 10px;
+  line-height: 1;
+  font-family: "sans-serif";
+  letter-spacing: 0.05em;
+  color: #777;
+  pointer-events: none;
 }
 #first-view .creation-box .nav-box {
   display: flex;
@@ -605,6 +619,7 @@ body::-webkit-scrollbar {
   letter-spacing: 0em;
   text-align: center;
   color: #555;
+  position: relative;
 }
 .category-sec-box.creation .tit-box h2 span ruby {
   display: ruby;
@@ -639,6 +654,19 @@ body::-webkit-scrollbar {
   font-size: 0.4em;
   line-height: 1.5;
   font-family: "iroha-25icho-stdn", sans-serif;
+}
+.category-sec-box.creation .tit-box h2 span .r-symbol {
+  position: absolute;
+  top: 0.3em;
+  left: -1.2em;
+  display: block;
+  font-weight: 400;
+  font-size: 10px;
+  line-height: 1;
+  font-family: "sans-serif";
+  letter-spacing: 0.05em;
+  color: #777;
+  pointer-events: none;
 }
 .category-sec-box.creation .desc-box {
   margin: 35px auto 0;
