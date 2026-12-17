@@ -167,7 +167,7 @@ body::-webkit-scrollbar {
 }
 @media screen and (max-width: 450px) {
   .header-box .logo-box .r-symbol {
-    font-size: 13px;
+    font-size: 10px;
   }
 }
 .header-box nav {
@@ -530,7 +530,7 @@ body::-webkit-scrollbar {
 }
 @media screen and (max-width: 500px) {
   .footer-box .content-box .left-box .logo .r-symbol {
-    font-size: 14px;
+    font-size: 10px;
   }
 }
 .footer-box .content-box .left-box .zipcode {
