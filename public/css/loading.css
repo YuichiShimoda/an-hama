@@ -1,7 +1,7 @@
 #loader-bg.is-show > .border:before {
   animation: border-draw 0.7s 0.2s linear forwards;
 }
-#loader-bg.is-show > .logo {
+#loader-bg.is-show > .logo-box {
   animation: show-logo 1s 0.5s linear forwards;
 }
 #loader-bg.is-show > .overlay-top {
@@ -38,7 +38,7 @@
   transform: translateX(-100%);
   border-top: solid 1px #fff;
 }
-#loader-bg > .logo {
+#loader-bg > .logo-box {
   position: fixed;
   top: 50%;
   left: 50%;
@@ -49,15 +49,42 @@
   z-index: 1;
 }
 @media screen and (max-width: 1000px) {
-  #loader-bg > .logo {
+  #loader-bg > .logo-box {
     width: 240px;
     transform: translate(-50%, calc(-50% - 55px));
   }
 }
 @media screen and (max-width: 450px) {
-  #loader-bg > .logo {
+  #loader-bg > .logo-box {
     width: 200px;
     transform: translate(-50%, calc(-50% - 45px));
+  }
+}
+#loader-bg > .logo-box .logo {
+  display: block;
+  width: 100%;
+}
+#loader-bg > .logo-box .r-symbol {
+  position: absolute;
+  top: 0;
+  right: -0.6em;
+  display: block;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1;
+  font-family: "sans-serif";
+  letter-spacing: 0.05em;
+  color: #fff;
+  pointer-events: none;
+}
+@media screen and (max-width: 1000px) {
+  #loader-bg > .logo-box .r-symbol {
+    font-size: 18px;
+  }
+}
+@media screen and (max-width: 450px) {
+  #loader-bg > .logo-box .r-symbol {
+    font-size: 16px;
   }
 }
 #loader-bg > .overlay-top {

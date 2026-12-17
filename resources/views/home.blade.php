@@ -78,7 +78,10 @@
 @section('content_loader')
     <div id="loader-bg">
         <div class="border"></div>
-        <img class="logo" src="{{ asset('image/loading-logo.svg') }}" alt="ロゴ">
+        <div class="logo-box">
+            <img class="logo" src="{{ asset('image/loading-logo.svg') }}" alt="ロゴ">
+            <p class="r-symbol">®</p>
+        </div>
 <!--         <div id="doorWrapper" class="kamachi-door is-open">
             <div class="content-box">
                 <div class="inner-box">
