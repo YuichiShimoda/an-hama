@@ -70,7 +70,7 @@ body::-webkit-scrollbar {
 }
 @media screen and (max-width: 450px) {
   .header-box.is-scrolled .logo-box .r-symbol {
-    font-size: 11px;
+    font-size: 10px;
   }
 }
 @media screen and (max-width: 1400px) {
